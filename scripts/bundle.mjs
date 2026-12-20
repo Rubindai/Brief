@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
-const modules = ['content.mjs', 'theme.mjs', 'view.mjs', 'archive.mjs', 'client.mjs', 'index.js'];
+const modules = ['content.mjs', 'theme.mjs', 'view.mjs', 'archive.mjs', 'client.mjs', 'visuals.mjs', 'index.js'];
 const source = [];
 for (const name of modules) {
   const text = await readFile(new URL('worker/' + name, root), 'utf8');

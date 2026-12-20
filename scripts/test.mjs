@@ -24,3 +24,10 @@ const client = await script.text();
 new Function(client);
 for (const capability of ['pushState','popstate','startViewTransition','requestIdleCallback','setInterval(refresh']) assert(client.includes(capability));
 console.log('Progressive navigation syntax, local preload strategy and refresh hooks verified.');
+
+assert.match(main, /View data table/);
+assert.match(main, /<td>80%<\/td>/);
+assert.match(main, /<td>71%<\/td>/);
+assert.match(both, /八项实体任务/);
+assert(!zh.includes('View data table'));
+console.log('Paper chart, accessible table and localized captions verified.');

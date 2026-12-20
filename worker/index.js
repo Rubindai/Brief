@@ -1,3 +1,4 @@
+import { renderVisuals, proseOnly } from "./visuals.mjs";
 import { clientSource } from "./client.mjs";
 import { SEED, sections, CN, UI } from "./content.mjs";
 import { esc, blocks, html, css } from "./view.mjs";
@@ -22,10 +23,10 @@ export default {async fetch(req,env){
  const format=d=>new Intl.DateTimeFormat(cn?'zh-CN':'en-AU',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
  const url=(section,mode,value='')=>'/'+section+'?lang='+mode+(value?'&amp;q='+esc(encodeURIComponent(value)):'');
  const list=rows.map(b=>{
-   const en=blocks(b.en?.body),zh=blocks(b.zh?.body);
+   const en=blocks(proseOnly(b.en?.body)),zh=blocks(proseOnly(b.zh?.body));
    const parallel=Array.from({length:Math.max(en.length,zh.length)},(_,j)=>'<div class="parallel detail"><div lang="en">'+(en[j]||'')+'</div><div lang="zh-CN">'+(zh[j]||(!b.zh&&j===0?'<p class="muted">'+UI.zh[8]+'</p>':''))+'</div></div>').join('');
    const title=lang==='both'?'<div class="parallel title-pair"><h2 lang="en">'+esc(b.en?.title||'')+'</h2><h2 lang="zh-CN">'+esc(b.zh?.title||'')+'</h2></div>':'<h2>'+esc((cn?b.zh?.title:b.en?.title)||b.en?.title||b.zh?.title||'')+'</h2>';
-   return '<article id="'+esc(b.base)+'"><time datetime="'+esc(b.day)+'">'+esc(format(b.day))+'</time>'+title+(lang==='both'?'<div class="parallel language-head"><span>English</span><span lang="zh-CN">简体中文</span></div>'+parallel:cn?(zh.join('')||'<p class="muted">'+ui[8]+'</p>'):en.join(''))+'</article>';
+   return '<article id="'+esc(b.base)+'"><time datetime="'+esc(b.day)+'">'+esc(format(b.day))+'</time>'+title+(lang==='both'?'<div class="parallel language-head"><span>English</span><span lang="zh-CN">简体中文</span></div>'+parallel:cn?(zh.join('')||'<p class="muted">'+ui[8]+'</p>'):en.join(''))+renderVisuals(b,lang)+'</article>';
  }).join('');
  const langLinks=[['en','English'],['zh','简体中文'],['both',cn?'双语':'Both']].map(([code,label])=>'<a href="'+url(id,code,q)+'"'+(lang===code?' aria-current="true"':'')+'>'+label+'</a>').join('');
  const jump=rows.length>1?'<div class="archive-index"><strong>'+(cn?'跳转到日期':'Jump to date')+'</strong>'+rows.slice(0,14).map(b=>'<a href="#'+esc(b.base)+'">'+esc(format(b.day))+'</a>').join('')+'</div>':'';

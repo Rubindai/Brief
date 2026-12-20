@@ -20,5 +20,5 @@ function blocks(body){
   return '<p'+(item?' class="bullet"':'')+'>'+inline(item?.[1]??s)+'</p>';
  });
 }
-const html=(body)=>new Response(body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none';script-src 'self';connect-src 'self';style-src 'unsafe-inline';form-action 'self';base-uri 'none';frame-ancestors 'self'"}});
+const html=(body)=>new Response(body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none';script-src 'self';connect-src 'self';img-src https:;style-src 'unsafe-inline';form-action 'self';base-uri 'none';frame-ancestors 'self'"}});
 export { esc, blocks, html, css };
