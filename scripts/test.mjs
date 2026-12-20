@@ -38,3 +38,9 @@ const p2=await (await w.fetch(new Request('https://example.test/news?page=2&lang
 assert.match(p1,/Older briefs/);assert(!p1.includes('Sample edition 1<'));
 assert.match(p2,/Sample edition 1</);assert.match(p2,/lang=zh&amp;page=2/);assert.match(p2,/Newer briefs/);
 console.log('Archive pagination and language/page preservation passed.');
+
+assert(!main.includes('navigation:auto'), 'Full-document fallback must not animate');
+assert.match(client, /matchMedia\('\(min-width: 671px\) and \(hover: hover\) and \(pointer: fine\) and \(prefers-reduced-motion: no-preference\)'\)/);
+assert(client.includes('if(animateNavigation.matches && document.startViewTransition)'));
+assert(client.includes('else apply();'));
+console.log('Touch, narrow-screen and reduced-motion navigation skip page snapshots.');

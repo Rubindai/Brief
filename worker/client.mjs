@@ -7,7 +7,8 @@ export const clientSource = String.raw`
   const ttl = 45_000, freshEvery = 60_000, maxCache = 18;
   const pages = new Map(), pending = new Map();
   const parse = new DOMParser();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Full-page snapshots can flash on phones. Only animate desktop mouse navigation.
+  const animateNavigation = matchMedia('(min-width: 671px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let sequence = 0, switching = false, warmGeneration = 0;
   const canonical = value => {
     const incoming = new URL(value, location.href);
@@ -93,7 +94,7 @@ export const clientSource = String.raw`
         if(historyMode==='push') history.pushState(null,'',url.href);
         render(page,focus&&previous!==url.pathname);
       };
-      if(document.startViewTransition&&!reduced.matches) await document.startViewTransition(apply).updateCallbackDone;
+      if(animateNavigation.matches && document.startViewTransition) await document.startViewTransition(apply).updateCallbackDone;
       else apply();
       warm();
     } catch {if(turn===sequence) location.assign(url.href);}
