@@ -87,13 +87,14 @@ export const clientSource = String.raw`
     const idle=()=>new Promise(resolve=>{if('requestIdleCallback' in window) requestIdleCallback(resolve,{timeout:1200});else setTimeout(resolve,100)});
     (async()=>{for(let i=0;i<urls.length;i+=2){await idle();if(token!==warmGeneration||document.hidden)return;await Promise.allSettled(urls.slice(i,i+2).map(u=>load(u)));}})();
   };
+  const watchingVideo=()=>Array.from(document.querySelectorAll('#main video')).some(v=>!v.paused&&!v.ended);
   const refresh = async () => {
-    if (document.hidden || switching || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea')) return;
+    if (document.hidden || switching || watchingVideo() || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea, #main video')) return;
     const key=canonical(location.href), turn=sequence;
     if (!key || key.searchParams.has('page')) return;
     try {
       const page=read(await load(key,true));
-      if (turn!==sequence || switching || document.hidden || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea')) return;
+      if (turn!==sequence || switching || document.hidden || watchingVideo() || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea, #main video')) return;
       const incoming=page.main.querySelector('.reading'), current=document.querySelector('.reading');
       if(incoming&&current&&incoming.innerHTML!==current.innerHTML) current.replaceWith(document.importNode(incoming,true));
     } catch {}

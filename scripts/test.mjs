@@ -46,3 +46,20 @@ assert.match(main, /@keyframes brief-settle\{from\{transform:translateY\(7px\)\}
 assert.match(client, /if \(!reducedMotion.matches\) \{/);
 assert.match(zh, /中英双语/);
 console.log('Local motion, reduced-motion handling and bilingual control copy verified.');
+
+const demoUrl='https://focus-observability.github.io/assets/demo-fork-full.mp4';
+const demoMeta={kind:'video',title:'FOCUS demo',titleZh:'FOCUS 演示',caption:'Two camera views.',captionZh:'两个相机视角。',source:'https://focus-observability.github.io/',url:demoUrl};
+const videoPage=async(url,lang='both')=>{
+  const rows=[{key:'robotics:2026-12-21',section:'robotics',day:'2026-12-21',title:'Robotics',body:'Demo.\nBRIEF_VISUAL '+JSON.stringify([{...demoMeta,url}])}];
+  const buildEnv={DB:{prepare(){return {bind(){return {all:async()=>({results:rows})}}}}}};
+  return w.fetch(new Request('https://example.test/robotics?lang='+lang),buildEnv);
+};
+const demoResponse=await videoPage(demoUrl);
+const demoHtml=await demoResponse.text();
+assert.match(demoHtml,/<video controls preload="none" playsinline/);
+assert.match(demoHtml,/FOCUS 演示/);
+assert.match(demoHtml,/View data table/);
+assert(!demoHtml.includes('BRIEF_VISUAL'));
+assert.match(demoResponse.headers.get('content-security-policy'), /media-src https:\/\/focus-observability.github.io\/assets\/demo-fork-full.mp4/);
+assert(!(await (await videoPage('https://example.com/untrusted.mp4')).text()).includes('<video '));
+console.log('Official inline video, bilingual caption, chart retention and URL restriction verified.');

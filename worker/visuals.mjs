@@ -25,11 +25,15 @@ function metadata(body) {
 function safeUrl(raw, photo=false){
   try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&(!photo||!u.search)&&!/(chatgpt\.com|oaiusercontent\.com|localhost|127\.0\.0\.1)/i.test(u.hostname)?esc(u.href):null;}catch{return null;}
 }
+function officialVideo(raw){
+  const allowed='https://focus-observability.github.io/assets/demo-fork-full.mp4';
+  return raw===allowed ? esc(allowed) : null;
+}
 const tr=(v,key,cn)=>String((cn?v[key+'Zh']:null)||v[key]||'').slice(0,600);
 export function renderVisuals(row,lang) {
   const cn=lang==='zh',both=lang==='both';
   const m=metadata(row.en?.body);
-  const visuals=m.length?m:(builtIn[row.base]||[]);
+  const visuals=[...m,...(builtIn[row.base]||[]).filter(v=>!m.some(item=>item?.kind===v.kind))].slice(0,2);
   return visuals.map(v=>{
     if(!v||typeof v!=='object')return '';
     const title=tr(v,'title',cn),caption=tr(v,'caption',cn),source=safeUrl(v.source);
@@ -44,7 +48,9 @@ export function renderVisuals(row,lang) {
       const bars=rows.map(([label,value])=>'<li><span>'+esc(label)+'</span><span class="bar-track"><span class="bar-fill" style="--pct:'+value+'%"></span></span><strong>'+value+'%</strong></li>').join('');
       return '<figure class="visual">'+f+'<ul class="chart-bars" aria-hidden="true">'+bars+'</ul><details class="chart-table"><summary>'+(cn?'查看数据表':'View data table')+'</summary><table><caption class="sr-only">'+esc(title)+'</caption><thead><tr><th scope="col">'+(cn?'方法':'Method')+'</th><th scope="col">'+(cn?'成功率':'Success rate')+'</th></tr></thead><tbody>'+data+'</tbody></table></details></figure>';
     }
-    const photo=v.kind==='photo'&&safeUrl(v.url,true),alt=tr(v,'alt',cn);
+    const video=v.kind==='video'&&officialVideo(v.url);
+    if(video)return '<figure class="visual demo-video">'+f+'<video controls preload="none" playsinline aria-label="'+esc(title)+'" width="960" height="540" src="'+video+'"></video><small class="credit">'+esc(tr(v,'credit',cn))+' · <a href="'+source+'" rel="noopener noreferrer">'+(cn?'在项目页面观看':'Watch on the project site')+'</a></small></figure>';
+    const photo=v.kind==='photo' &&safeUrl(v.url,true),alt=tr(v,'alt',cn);
     if(photo&&alt&&typeof v.credit==='string'&&v.credit.trim())return '<figure class="visual photo"><img src="'+photo+'" alt="'+esc(alt)+'" width="960" height="540" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+f+'<small class="credit">'+esc(v.credit.slice(0,220))+'</small></figure>';
     return '';
   }).join('');
