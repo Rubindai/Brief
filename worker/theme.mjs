@@ -8,26 +8,25 @@ body{min-height:100vh;background:linear-gradient(155deg,#e6f0ef 0,#f4f7fa 420px)
 header{background:#122b33}.skip{position:absolute;left:12px;top:10px;z-index:2;transform:translateY(-180%);background:white;padding:8px 13px;border-radius:4px}.skip:focus{transform:none}header div.brand{padding-top:22px;padding-bottom:14px;font-size:1.36rem;letter-spacing:-.02em}
 .brand span{color:#b0d3cc}.section-tabs a{border-bottom:3px solid transparent;padding-inline:11px;transition:color .22s,background .22s,border-color .22s}.section-tabs a:hover{background:#214149;color:#fff}
 main{padding-top:28px}.toolbar{justify-content:space-between;align-items:center;gap:8px;margin:0 0 25px;flex-wrap:wrap}.section-label{font-weight:750;color:#38616b;font-size:.9rem;letter-spacing:.02em}
-.languages{view-transition-name:language-control;background:#d9e7e9;border:1px solid #c6d8da;position:relative;isolation:isolate;gap:2px}
+.languages{background:#d9e7e9;border:1px solid #c6d8da;position:relative;isolation:isolate;gap:2px}
 .languages a{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.94rem;font-weight:650;color:#274553;min-height:44px;transition:color .2s ease}
 .languages a:hover{color:#00634c}.languages a[aria-current]{color:#073c31;background:transparent;box-shadow:none}
-.languages a[aria-current]:before{content:"";position:absolute;inset:0;border-radius:7px;background:#fff;z-index:-1;box-shadow:0 2px 7px #153c4029;view-transition-name:language-indicator}
+.languages a[aria-current]:before{content:"";position:absolute;inset:0;border-radius:7px;background:#fff;z-index:-1;box-shadow:0 2px 7px #153c4029}
 hgroup{margin-bottom:22px}.intro{max-width:66ch}hgroup p{margin-bottom:0}h1{letter-spacing:-.045em}
 form,.archive-index{margin-bottom:20px}.archive-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted);font-size:.92rem}.archive-index strong{color:var(--ink)}
 .archive-index a{background:#e1ebec;color:#155164;display:inline-block;border-radius:5px;padding:4px 9px;text-underline-offset:2px}
-.reading{view-transition-name:reading-pane}
 article{background:#fff;border-color:#cfdee4;border-radius:16px;box-shadow:0 12px 32px -27px #0b3745;padding:clamp(18px,4vw,34px)}
 article h2{font-size:clamp(1.25rem,2.6vw,1.62rem);margin-top:.4rem}
 article p{max-width:75ch}article a{font-weight:650;color:#075979;text-decoration-thickness:1px;transition:color .18s ease}article a:hover{color:#0b6b51;text-decoration-thickness:2px}
 .parallel{column-gap:26px}.parallel>:nth-child(2){padding-left:22px}.detail{padding:15px 0}.detail>div{min-width:0}.detail p{margin-bottom:0}
 .language-head{color:#436571;font-size:.88rem;font-weight:760;padding-top:4px;padding-bottom:8px}
-::view-transition-group(root){animation-duration:.22s}
-::view-transition-group(language-indicator){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-::view-transition-old(language-control),::view-transition-new(language-control){animation:none;mix-blend-mode:normal}
-::view-transition-old(reading-pane){animation:.18s ease both brief-out}
-::view-transition-new(reading-pane){animation:.34s cubic-bezier(.22,1,.36,1) both brief-in}
-@keyframes brief-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes brief-out{to{opacity:0;transform:translateY(-4px)}}
+/* Animate only live content, never a full-page snapshot. */
+@media(prefers-reduced-motion:no-preference){
+ .view-enter>hgroup,.view-enter>.reading{animation:brief-settle .24s cubic-bezier(.2,.8,.25,1)}
+ .languages a.indicator-slide[aria-current]:before{transform-origin:left center;animation:brief-indicator .27s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes brief-settle{from{transform:translateY(7px)}to{transform:none}}
+@keyframes brief-indicator{from{transform:translateX(var(--indicator-x)) scaleX(var(--indicator-scale))}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:670px){.parallel>:nth-child(2){padding-left:0}.language-head{display:none}.detail>div[lang="zh-CN"]{border-left:2px solid #cee5df;padding-left:11px;color:#345263}.detail>div[lang="zh-CN"]:empty{display:none}}
 @media(max-width:390px){.languages a{padding-inline:8px}.section-tabs a{padding-inline:5px;white-space:nowrap}}

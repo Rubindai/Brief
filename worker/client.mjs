@@ -7,8 +7,7 @@ export const clientSource = String.raw`
   const ttl = 45_000, freshEvery = 60_000, maxCache = 18;
   const pages = new Map(), pending = new Map();
   const parse = new DOMParser();
-  // Full-page snapshots can flash on phones. Only animate desktop mouse navigation.
-  const animateNavigation = matchMedia('(min-width: 671px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let sequence = 0, switching = false, warmGeneration = 0;
   const canonical = value => {
     const incoming = new URL(value, location.href);
@@ -46,6 +45,8 @@ export const clientSource = String.raw`
   };
   const render = (page, scroll) => {
     const focus = document.activeElement;
+    const previousBox = !reducedMotion.matches
+      ? document.querySelector('.languages a[aria-current]')?.getBoundingClientRect() : null;
     const isLanguage = focus?.closest('.languages');
     const isSection = focus?.closest('.section-tabs');
     for (const [selector,node] of [['#main',page.main],['.section-tabs',page.nav],['footer',page.footer],['.skip',page.skip]]) {
@@ -54,7 +55,20 @@ export const clientSource = String.raw`
     document.title = page.doc.title;
     document.documentElement.lang = page.doc.documentElement.lang;
     if (scroll) scrollTo({top:0,behavior:'instant'});
-    if (isLanguage) document.querySelector('.languages a[aria-current]')?.focus({preventScroll:true});
+    const selectedLanguage = document.querySelector('.languages a[aria-current]');
+    if (!reducedMotion.matches) {
+      document.querySelector('#main')?.classList.add('view-enter');
+      const nextBox = selectedLanguage?.getBoundingClientRect();
+      if (previousBox?.width && nextBox?.width && Math.abs(previousBox.top-nextBox.top)<2) {
+        const dx=previousBox.left-nextBox.left;
+        if (Math.abs(dx)>2) {
+          selectedLanguage.style.setProperty('--indicator-x',dx+'px');
+          selectedLanguage.style.setProperty('--indicator-scale',String(previousBox.width/nextBox.width));
+          selectedLanguage.classList.add('indicator-slide');
+        }
+      }
+    }
+    if (isLanguage) selectedLanguage?.focus({preventScroll:true});
     else if (isSection) document.querySelector('.section-tabs a[aria-current]')?.focus({preventScroll:true});
   };
   const warm = () => {
@@ -89,13 +103,8 @@ export const clientSource = String.raw`
     try {
       const page=read(await load(url));
       if(turn!==sequence)return;
-      const apply=()=>{
-        if(turn!==sequence)return;
-        if(historyMode==='push') history.pushState(null,'',url.href);
-        render(page,focus&&previous!==url.pathname);
-      };
-      if(animateNavigation.matches && document.startViewTransition) await document.startViewTransition(apply).updateCallbackDone;
-      else apply();
+      if(historyMode==='push') history.pushState(null,'',url.href);
+      render(page,focus&&previous!==url.pathname);
       warm();
     } catch {if(turn===sequence) location.assign(url.href);}
     finally {if(turn===sequence)switching=false;}

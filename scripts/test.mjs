@@ -6,7 +6,7 @@ const main=await read('/robotics');
 assert.match(main,/lang=en" aria-current="true">English/);
 assert.match(main,/Skip to content/);
 assert.match(main,/prefers-reduced-motion:reduce/);
-assert.match(main,/view-transition-group\(language-indicator\)/);
+assert.match(main,/brief-indicator/);
 assert.match(main,/<strong><a href="https:\/\/arxiv.org\/abs\/2612.29411v1"/);
 assert(!main.includes('筛除'));
 const zh=await read('/news?lang=zh');
@@ -22,7 +22,7 @@ const script = await w.fetch(new Request('https://example.test/app.js'),env);
 assert.match(script.headers.get('content-type'),/javascript/);
 const client = await script.text();
 new Function(client);
-for (const capability of ['pushState','popstate','startViewTransition','requestIdleCallback','setInterval(refresh']) assert(client.includes(capability));
+for (const capability of ['pushState','popstate','indicator-slide','requestIdleCallback','setInterval(refresh']) assert(client.includes(capability));
 console.log('Progressive navigation syntax, local preload strategy and refresh hooks verified.');
 
 assert.match(main, /View data table/);
@@ -40,7 +40,9 @@ assert.match(p2,/Sample edition 1</);assert.match(p2,/lang=zh&amp;page=2/);asser
 console.log('Archive pagination and language/page preservation passed.');
 
 assert(!main.includes('navigation:auto'), 'Full-document fallback must not animate');
-assert.match(client, /matchMedia\('\(min-width: 671px\) and \(hover: hover\) and \(pointer: fine\) and \(prefers-reduced-motion: no-preference\)'\)/);
-assert(client.includes('if(animateNavigation.matches && document.startViewTransition)'));
-assert(client.includes('else apply();'));
-console.log('Touch, narrow-screen and reduced-motion navigation skip page snapshots.');
+assert(!main.includes('::view-transition'), 'No snapshot fade in CSS');
+assert(!client.includes('startViewTransition'), 'No snapshot fade in JavaScript');
+assert.match(main, /@keyframes brief-settle\{from\{transform:translateY\(7px\)\}/);
+assert.match(client, /if \(!reducedMotion.matches\) \{/);
+assert.match(zh, /中英双语/);
+console.log('Local motion, reduced-motion handling and bilingual control copy verified.');
