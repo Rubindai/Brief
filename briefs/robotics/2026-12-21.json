@@ -1,0 +1,16 @@
+[
+  {
+    "key": "robotics:2026-12-21",
+    "section": "robotics",
+    "day": "2026-12-21",
+    "title": "Robotics research · 21 December",
+    "body": "The latest arXiv cs.RO issue at this morning’s check was [Friday’s batch](https://arxiv.org/list/cs.RO/new). I’d start with FOCUS.\n\n- **[FOCUS](https://arxiv.org/abs/2612.29411v1)** · Preprint. Filters out demonstrations where the right action isn’t inferable from what the deployed policy can see. Keeping 60% of the demos improved average success by **20.5 percentage points** over full-data training across six tasks, four on real robots. The catch: its filter can miss a hidden cue if none of the extra views reveal it. [Demos](https://focus-observability.github.io/)\n- **[WAMology](https://arxiv.org/abs/2612.29375v1)** · Preprint. A useful study of which design choices matter in world-action models. Its policy averaged **80% vs. 71% for DreamZero** across eight physical tasks. The history ablation also changed how many actions the robot executed before replanning, so it doesn’t isolate the benefit of history. [Hardware results](https://arxiv.org/html/2612.29375v1#S6.SS2)\n- **[Refit](https://arxiv.org/abs/2612.27557v1)** · Preprint. Tests whether coding agents can adapt multi-robot planners to new constraints. An adapted planner solved **84% vs. 77%** for a hand-tuned baseline in one forklift-like grid setting, but the hand-tuned approach won in a smaller-fleet setting. It used training data for the target setting and did not test real robots. [Code and run records](https://github.com/eyal-weiss/refit)\n\n**Lab release:** NVIDIA’s [SuperSONIC](https://nvlabs.github.io/SuperSONIC/#results) reports **94/100 tabletop pickups** on a Unitree G1, with up to two retries. That’s pickup success, not an end-to-end household-task rate. Public X search surfaced author announcements, but the posts weren’t directly readable, so I’ve linked the lab’s results instead."
+  },
+  {
+    "key": "robotics:2026-12-21:zh",
+    "day": "2026-12-21",
+    "section": "robotics",
+    "title": "机器人研究简报 · 12月21日",
+    "body": "今早查看 arXiv 时，cs.RO 最新一期仍是[周五的更新](https://arxiv.org/list/cs.RO/new)。建议先读 FOCUS。\n\n- **[FOCUS](https://arxiv.org/abs/2612.29411v1)** · 预印本。筛除部署时的策略无法从自身观测推断正确动作的示范。仅保留 60% 的示范，六项任务的平均成功率比全量训练高 **20.5 个百分点**，其中四项在真实机器人上测试。若额外视角也看不到关键线索，筛选就可能漏判。[演示](https://focus-observability.github.io/)\n- **[WAMology](https://arxiv.org/abs/2612.29375v1)** · 预印本。研究世界动作模型的哪些设计选择有效。八项实体任务中，平均成功率为 **80%，DreamZero 为 71%**。历史信息消融还改变了重新规划前执行的动作数，因此不能单独衡量历史信息的收益。[硬件实验](https://arxiv.org/html/2612.29375v1#S6.SS2)\n- **[Refit](https://arxiv.org/abs/2612.27557v1)** · 预印本。测试编程智能体能否让多机器人规划器适应新约束。在一项类叉车网格任务中，改造后的规划器解决了 **84%** 的实例，人工调优基线为 **77%**；但在较小车队的设定中，人工方法更好。方法用了目标设定的训练数据，且未在实体机器人上测试。[代码与运行记录](https://github.com/eyal-weiss/refit)\n\n**实验室发布：** NVIDIA 的 [SuperSONIC](https://nvlabs.github.io/SuperSONIC/#results) 在 Unitree G1 上完成 **100 次桌面抓取中的 94 次**，每次最多重试两次。这是抓取成功率，不是端到端家务任务的成功率。公开 X 搜索找到了作者帖子，但无法直接读取，因此这里链接实验室的结果。"
+  }
+]
