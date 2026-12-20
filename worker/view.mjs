@@ -2,11 +2,11 @@ import { css } from "./theme.mjs";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function inline(s){
- const pattern=/\*\*\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*\n]+)\*\*|__([^_\n]+)__|\x60([^\x60\n]+)\x60/g;
+ const pattern=/\*\*\[([^\]\n]+)\]\((<https?:\/\/[^<>\s]+>|https?:\/\/[^\s)<>]+)\)\*\*|\[([^\]\n]+)\]\((<https?:\/\/[^<>\s]+>|https?:\/\/[^\s)<>]+)\)|\*\*([^*\n]+)\*\*|__([^_\n]+)__|\x60([^\x60\n]+)\x60/g;
  let out='',at=0;
  for(const m of s.matchAll(pattern)){
   out+=esc(s.slice(at,m.index));
-  if(m[2]||m[4]){const l='<a href="'+esc(m[2]||m[4])+'" rel="noopener noreferrer">'+esc(m[1]||m[3])+'</a>';out+=m[2]?'<strong>'+l+'</strong>':l;}
+  if(m[2]||m[4]){const url=(m[2]||m[4]).replace(/^<|>$/g,'');const l='<a href="'+esc(url)+'" rel="noopener noreferrer">'+esc(m[1]||m[3])+'</a>';out+=m[2]?'<strong>'+l+'</strong>':l;}
   else if(m[7])out+='<code>'+esc(m[7])+'</code>';
   else out+='<strong>'+esc(m[5]||m[6])+'</strong>';
   at=m.index+m[0].length;

@@ -63,3 +63,11 @@ assert(!demoHtml.includes('BRIEF_VISUAL'));
 assert.match(demoResponse.headers.get('content-security-policy'), /media-src https:\/\/focus-observability.github.io\/assets\/demo-fork-full.mp4/);
 assert(!(await (await videoPage('https://example.com/untrusted.mp4')).text()).includes('<video '));
 console.log('Official inline video, bilingual caption, chart retention and URL restriction verified.');
+
+const {blocks}=await import('../worker/view.mjs');
+const linkTest=blocks('**[Primary](<https://example.test/item_(a)?x=1&y=2#details>)** · [Article](<https://example.test/story>)')[0];
+assert.match(linkTest, /<strong><a href="https:\/\/example\.test\/item_\(a\)\?x=1&amp;y=2#details" rel="noopener noreferrer">Primary<\/a><\/strong>/);
+assert.match(linkTest, /<a href="https:\/\/example\.test\/story" rel="noopener noreferrer">Article<\/a>/);
+assert.match(await read('/news'), /<a href="https:\/\/www\.reuters\.com\/[^"]+" rel="noopener noreferrer">Reuters<\/a>/);
+assert(!blocks('[bad](<javascript:alert(1)>)')[0].includes('<a'));
+console.log('World News source labels render as links with intact destinations.');
