@@ -17,3 +17,10 @@ assert.match(both,/\/news\?lang=both/);assert(!both.includes('**'));
 assert.match(await read('/robotics?lang=both&q=not-found-1234'),/No matching briefs/);
 for(const key of ['markets','alerts'])assert.match(await read('/'+key),/No [a-z ]+have been archived/);
 console.log('Language default, bilingual rendering, search, links and accessibility markup verified.');
+
+const script = await w.fetch(new Request('https://example.test/app.js'),env);
+assert.match(script.headers.get('content-type'),/javascript/);
+const client = await script.text();
+new Function(client);
+for (const capability of ['pushState','popstate','startViewTransition','requestIdleCallback','setInterval(refresh']) assert(client.includes(capability));
+console.log('Progressive navigation syntax, local preload strategy and refresh hooks verified.');

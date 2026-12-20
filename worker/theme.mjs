@@ -32,4 +32,15 @@ article p{max-width:75ch}article a{font-weight:650;color:#075979;text-decoration
 @media(max-width:670px){.parallel>:nth-child(2){padding-left:0}.language-head{display:none}.detail>div[lang="zh-CN"]{border-left:2px solid #cee5df;padding-left:11px;color:#345263}.detail>div[lang="zh-CN"]:empty{display:none}}
 @media(max-width:390px){.languages a{padding-inline:8px}.section-tabs a{padding-inline:5px;white-space:nowrap}}
 
+:root{--ink:#17233a;--muted:#43536c;--accent:#17664f}
+header{background:#112336}.brand span{border-left:1px solid #47616c;padding-left:14px}
+main hgroup{padding-bottom:15px;border-bottom:1px solid #cbdde2;margin-bottom:16px}
+.section-label{font-weight:650}
+.reading article{border-radius:18px}
+article .detail:nth-of-type(even){background:#f8fbfc}
+article .detail{padding-left:10px;padding-right:10px}
+article .detail:has(p.bullet) p.bullet::before{background:#206d68}
+.languages a:hover,.languages a:focus-visible{background:#edf5f4}
+@media(max-width:670px){main hgroup{padding-bottom:10px}article .detail{padding-left:6px;padding-right:6px}}
+
 `;
