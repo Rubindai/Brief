@@ -16,6 +16,8 @@ export const clientSource = String.raw`
     const lang = incoming.searchParams.get('lang');
     if (lang && modes.includes(lang) && lang !== 'en') result.searchParams.set('lang',lang);
     if (incoming.searchParams.has('q')) result.searchParams.set('q',incoming.searchParams.get('q'));
+    const page = incoming.searchParams.get('page');
+    if (page && /^\d{1,4}$/.test(page) && Number(page)>1) result.searchParams.set('page',page);
     return result;
   };
   const remember = (url, html) => {
@@ -55,7 +57,7 @@ export const clientSource = String.raw`
     else if (isSection) document.querySelector('.section-tabs a[aria-current]')?.focus({preventScroll:true});
   };
   const warm = () => {
-    if (document.hidden || navigator.connection?.saveData) return;
+    if (document.hidden || navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType||'')) return;
     const token=++warmGeneration;
     const current=canonical(location.href);
     if(!current)return;
@@ -66,16 +68,17 @@ export const clientSource = String.raw`
       ...sections.flatMap(s=>modes.map(m=>[s,m]))
     ];
     const urls=[...new Map(order.map(([s,m])=>{const u=canonical('/'+s+'?lang='+m);return [u.href,u]})).values()].filter(u=>u.href!==current.href);
+    if (navigator.connection?.effectiveType==='3g') urls.splice(5);
     const idle=()=>new Promise(resolve=>{if('requestIdleCallback' in window) requestIdleCallback(resolve,{timeout:1200});else setTimeout(resolve,100)});
     (async()=>{for(let i=0;i<urls.length;i+=2){await idle();if(token!==warmGeneration||document.hidden)return;await Promise.allSettled(urls.slice(i,i+2).map(u=>load(u)));}})();
   };
   const refresh = async () => {
-    if (document.hidden || switching || document.activeElement?.closest('#main input, #main a')) return;
+    if (document.hidden || switching || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea')) return;
     const key=canonical(location.href), turn=sequence;
-    if (!key) return;
+    if (!key || key.searchParams.has('page')) return;
     try {
       const page=read(await load(key,true));
-      if (turn!==sequence || switching || document.hidden || document.activeElement?.closest('#main input, #main a')) return;
+      if (turn!==sequence || switching || document.hidden || document.activeElement?.closest('#main input, #main a, #main button, #main summary, #main select, #main textarea')) return;
       const incoming=page.main.querySelector('.reading'), current=document.querySelector('.reading');
       if(incoming&&current&&incoming.innerHTML!==current.innerHTML) current.replaceWith(document.importNode(incoming,true));
     } catch {}
@@ -100,7 +103,7 @@ export const clientSource = String.raw`
   if(initial)remember(initial.href,document.documentElement.outerHTML);
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    const a=e.target.closest?.('.section-tabs a,.languages a');
+    const a=e.target.closest?.('.section-tabs a,.languages a,.pagination a');
     if(!a||a.target||a.hasAttribute('download'))return;
     const u=canonical(a.href);if(!u)return;
     e.preventDefault();
