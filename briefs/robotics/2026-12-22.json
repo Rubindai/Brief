@@ -1,0 +1,16 @@
+[
+  {
+    "key": "robotics:2026-12-22",
+    "section": "robotics",
+    "day": "2026-12-22",
+    "title": "Robotics brief · 22 December 2026",
+    "body": "The strongest result in the December 21 arXiv batch is about when not to move: a Franka arm rejected risky plans before they ran.\n\n1. **[Phase-Frame-Object: Pre-Execution Screening for One-Shot Imitation Learning in Robotic Manipulation](https://arxiv.org/abs/2612.29549v1)** (preprint). The system checks the task phases, coordinate alignment and target object before moving. Across 451 real Franka rollouts covering seven tasks, it accepted 72.2% on average; 4.5% of accepted runs failed, versus 29.2% without screening. Retrying the object match raised acceptance to 82.3%, but did not establish a further drop in failure among accepted runs. This is a screening result, not correction after contact. [arXiv paper](https://arxiv.org/abs/2612.29549v1)\n\n2. **[Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use](https://arxiv.org/abs/2612.30865v1)** (preprint). The policy combines visual tool landmarks with fingertip touch to estimate the force a tool will transmit. On a real robot using three held-out tongs at pickup positions beyond the training range, it beat image-only and image-plus-touch variants for all three tools. The paper used only three trials per tong and tested position, so the direction of the result is more informative than the exact gap. [arXiv paper](https://arxiv.org/abs/2612.30865v1)\n\nPublic X coverage was limited; no unverified social posts are included."
+  },
+  {
+    "key": "robotics:2026-12-22:zh",
+    "section": "robotics",
+    "day": "2026-12-22",
+    "title": "机器人研究简报 · 2026年12月22日",
+    "body": "12月21日这批 arXiv 论文中，最值得看的是机器人如何判断何时不该动：一台 Franka 机械臂在执行前筛掉了高风险方案。\n\n1. **[Phase-Frame-Object：单次示范学习的执行前筛查](https://arxiv.org/abs/2612.29549v1)** (预印本). 机器人在动作开始前检查任务阶段划分、坐标系对齐和目标物体匹配。作者用 Franka 机械臂完成了七项任务的451次实机试验。筛查平均放行72.2%的方案，其中4.5%执行失败；不筛查时，失败率为29.2%。重新匹配目标物体后，放行率升至82.3%，但没有证据表明放行后的失败率进一步下降。这是执行前筛查的结果，不是接触后的纠错能力。 [arXiv 论文](https://arxiv.org/abs/2612.29549v1)\n\n2. **[Force-Aware Keypoint Policies：结合视觉和触觉，让机器人使用陌生工具](https://arxiv.org/abs/2612.30865v1)** (预印本). 该方法结合工具的视觉关键点与指尖触觉，估计工具会传递多大的力。在实机测试中，三把未参与训练的夹钳都要在训练范围之外的位置夹取物体。对这三把夹钳，完整方法的表现均优于仅用图像和同时使用图像与触觉的两个版本。每把夹钳在每个测试位置仅试验三次，因此结果更适合看趋势，不宜过度解读具体差距。 [arXiv 论文](https://arxiv.org/abs/2612.30865v1)\n\n公开 X 帖子的可查范围有限，本期未采用未经论文或作者项目页核实的社交媒体消息。"
+  }
+]
