@@ -2,7 +2,7 @@ import { SEED, sections } from "./content.mjs";
 const json=(x,status=200)=>Response.json(x,{status,headers:{'cache-control':'no-store'}});
 const fields={key:{type:'string'},section:{enum:Object.keys(sections),type:'string'},day:{type:'string'},title:{type:'string'},body:{type:'string'}};
 const tools=[{name:'archive_brief',description:'Archive a dated briefing made only of public information and direct public sources. Use a stable section:date key for daily entries, and section:date:slug for alerts. Repeating a key updates that entry without duplication.',inputSchema:{type:'object',properties:fields,required:Object.keys(fields),additionalProperties:false}},{name:'read_brief',description:'Read back an archived record by key to confirm persistence.',inputSchema:{type:'object',properties:{key:fields.key},required:['key'],additionalProperties:false}}];
-const safeKey=(k)=>typeof k==='string'&&/^(robotics|news|markets|alerts):\d{4}-\d{2}-\d{2}(?::[a-z0-9-]{1,96})?$/.test(k);
+const safeKey=(k)=>typeof k==='string'&&(/^(robotics|news|markets|alerts):\d{4}-\d{2}-\d{2}(?::[a-z0-9-]{1,96})?$/.test(k)||/^alerts:\d{4}-\d{2}-\d{2}:[a-z0-9-]{1,96}:zh$/.test(k));
 export async function rpc(req,env){
  if(req.method!=='POST')return json({},405);
  let b;try{b=await req.json()}catch{return json({error:'Invalid JSON'},400)}
