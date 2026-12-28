@@ -71,3 +71,32 @@ assert.match(linkTest, /<a href="https:\/\/example\.test\/story" rel="noopener n
 assert.match(await read('/news'), /<a href="https:\/\/www\.reuters\.com\/[^"]+" rel="noopener noreferrer">Reuters<\/a>/);
 assert(!blocks('[bad](<javascript:alert(1)>)')[0].includes('<a'));
 console.log('World News source labels render as links with intact destinations.');
+
+// Alert translations use the same slug as the English item plus :zh.
+const records = new Map();
+const alertEnv = {ARCHIVE_OWNER:'owner@example.test',DB:{prepare(sql){return {bind(...args){return {
+  run:async()=>{const [key,section,day,title,body]=args;records.set(key,{key,section,day,title,body});},
+  first:async()=>records.get(args[0])??null,
+  all:async()=>({results:[...records.values()].filter(r=>r.section===args[0])})
+};}};}}};
+const call = async(name,args,authorized=true)=>{
+  const headers={'content-type':'application/json'};
+  if(authorized){headers['oai-authenticated-user-id']='test-owner';headers['oai-authenticated-user-email']='owner@example.test';}
+  const res=await w.fetch(new Request('https://example.test/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}),alertEnv);
+  return (await res.json()).result;
+};
+const fixture={key:'alerts:2026-12-28:sample-event',section:'alerts',day:'2026-12-28',title:'Example alert',body:'Verified development.'};
+const translation={...fixture,key:fixture.key+':zh',title:'示例快讯',body:'已经核实的消息。'};
+for(const record of [fixture,translation,{...fixture,key:'news:2026-12-28:zh',section:'news'}]){
+  assert.equal((await call('archive_brief',record)).isError,undefined);
+  assert.deepEqual(JSON.parse((await call('read_brief',{key:record.key})).content[0].text),record);
+}
+for(const key of [fixture.key+':fr',fixture.key+':zh:extra','alerts:2026-12-28:bad/slug:zh','news:2026-12-28:sample:zh']){
+  assert.equal((await call('read_brief',{key})).isError,true);
+}
+assert.equal((await call('archive_brief',translation,false)).isError,true);
+const alertPage=await (await w.fetch(new Request('https://example.test/alerts?lang=both'),alertEnv)).text();
+assert.match(alertPage,/Example alert/);
+assert.match(alertPage,/示例快讯/);
+assert.equal((alertPage.match(/<article id="alerts:2026-12-28:sample-event">/g)||[]).length,1);
+console.log('Alert bilingual archive/read, pairing and validation passed.');
