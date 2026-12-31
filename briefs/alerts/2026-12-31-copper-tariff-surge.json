@@ -1,0 +1,16 @@
+[
+  {
+    "key": "alerts:2026-12-31:copper-tariff-surge",
+    "section": "alerts",
+    "day": "2026-12-31",
+    "title": "Urgent alert: Copper surges 9% after US tariff announcement",
+    "body": "On 31 December, London copper futures jumped as much as 9.02%, while Shanghai futures reached their 9% daily price limit. President Trump signed a proclamation adding a 15% duty on covered refined copper imports from 1 January 2027, rising to 30% on 1 January 2028.\n\n**Why now:** The tariff takes effect tomorrow in the US. The price shock could redirect copper supplies towards the US and raise input costs for electrical equipment, EVs and industrial manufacturers elsewhere. These are intraday price moves, not final closing figures; the longer-term price impact is uncertain.\n\n**Sources:** [White House tariff annex](https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf#page=1) · [Reuters](https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/) · [Financial Times](https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b)"
+  },
+  {
+    "key": "alerts:2026-12-31:copper-tariff-surge:zh",
+    "section": "alerts",
+    "day": "2026-12-31",
+    "title": "紧急快讯：美国宣布加征关税，铜期货一度飙升约9%",
+    "body": "12月31日，伦敦铜期货盘中一度上涨9.02%，上海铜期货触及9%的当日涨停幅度。特朗普已签署公告，自2027年1月1日起对相关精炼铜进口加征15%的关税，2028年1月1日起税率将升至30%。\n\n**为何现在关注：** 关税将于明天在美国生效。铜价大幅波动可能推动铜供应流向美国，并增加其他地区电气设备、电动汽车和工业制造企业的原材料成本。上述涨幅为盘中数据，并非最终收盘涨幅；长期价格影响仍不确定。\n\n**来源：** [白宫关税公告附件](https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf#page=1) · [路透社](https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/) · [金融时报](https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b)"
+  }
+]
