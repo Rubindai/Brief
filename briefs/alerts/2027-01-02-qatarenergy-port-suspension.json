@@ -1,0 +1,16 @@
+[
+  {
+    "key": "alerts:2027-01-02:qatarenergy-port-suspension",
+    "section": "alerts",
+    "day": "2027-01-02",
+    "title": "Urgent alert: QatarEnergy suspends port operations",
+    "body": "January 2: QatarEnergy has confirmed that it has suspended operations at its energy export ports until further notice, following Iran’s threat against regional shipping.\n\n**Why now:** A major liquefied natural gas (LNG) exporter has moved from precautionary warnings to an actual operational suspension. This could disrupt LNG and oil deliveries if prolonged. The company has not confirmed that production has stopped or quantified lost shipments. Major oil futures exchanges remain closed for the weekend.\n\n**Sources:** [QatarEnergy statement](https://www.qatarenergy.qa/en/MediaCenter/Pages/newsdetails.aspx?ItemId=3934) · [Reuters](https://www.reuters.com/world/middle-east/middle-east-ports-order-vessels-leave-after-iran-threats-2027-01-02/)"
+  },
+  {
+    "key": "alerts:2027-01-02:qatarenergy-port-suspension:zh",
+    "section": "alerts",
+    "day": "2027-01-02",
+    "title": "紧急快讯：卡塔尔能源公司暂停港口运营",
+    "body": "1月2日：伊朗对地区航运发出威胁后，卡塔尔能源公司确认暂停其能源出口港口的运营，恢复时间另行通知。\n\n**为何现在关注：** 全球主要液化天然气（LNG）出口商之一已从发布风险警告转为实际暂停港口运营。如果停运持续，液化天然气和原油交付可能受到影响。该公司尚未确认生产是否已停止，也未公布受影响的运输量。主要原油期货交易所周末仍处于休市状态。\n\n**来源：** [卡塔尔能源公司公告](https://www.qatarenergy.qa/en/MediaCenter/Pages/newsdetails.aspx?ItemId=3934) · [路透社](https://www.reuters.com/world/middle-east/middle-east-ports-order-vessels-leave-after-iran-threats-2027-01-02/)"
+  }
+]
