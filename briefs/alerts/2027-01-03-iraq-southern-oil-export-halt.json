@@ -1,0 +1,16 @@
+[
+  {
+    "key": "alerts:2027-01-03:iraq-southern-oil-export-halt",
+    "section": "alerts",
+    "day": "2027-01-03",
+    "title": "Urgent alert: Iraqi southern oil exports reportedly halted",
+    "body": "On January 2 (January 3 in Sydney), Reuters reported, citing four sources, that oil exports through Iraq's southern terminals had stopped. The Wall Street Journal separately reported that oil transfers at major southern export hubs were suspended.\n\n**Why now:** The disruption is extending beyond Qatar's earlier port suspension to another major oil exporter. This increases the risk of a supply squeeze when oil futures reopen. Benchmark markets are still closed for the weekend; the duration and volume of interrupted exports are not independently established.\n\n**Sources:** [Reuters](https://www.reuters.com/world/middle-east/middle-east-ports-order-vessels-leave-after-iran-threats-2027-01-02/) · [WSJ](https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/iraq-bans-oil-transhipments-omani-and-emirati-ports-ask-tankers-to-leave-hormuz-area-c24fsjpJHNjvCT5u7zvi) · [Reuters market report](https://www.reuters.com/business/energy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-2027-01-02/)"
+  },
+  {
+    "key": "alerts:2027-01-03:iraq-southern-oil-export-halt:zh",
+    "section": "alerts",
+    "day": "2027-01-03",
+    "title": "紧急快讯：据报道伊拉克南部石油出口暂停",
+    "body": "1月2日（悉尼时间1月3日），路透社援引四名消息人士称，伊拉克南部石油出口码头已暂停出口。《华尔街日报》也独立报道，伊拉克南部主要出口枢纽的石油转运作业已暂停。\n\n**为何现在关注：** 此前卡塔尔已暂停能源港口作业，如今局势又影响到另一个主要石油出口国。原油期货恢复交易时，供应紧张风险进一步上升。目前主要原油期货市场周末休市；出口中断的持续时间及涉及的具体数量仍未得到独立证实。\n\n**来源：** [路透社](https://www.reuters.com/world/middle-east/middle-east-ports-order-vessels-leave-after-iran-threats-2027-01-02/) · [华尔街日报](https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/iraq-bans-oil-transhipments-omani-and-emirati-ports-ask-tankers-to-leave-hormuz-area-c24fsjpJHNjvCT5u7zvi) · [路透社市场报道](https://www.reuters.com/business/energy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-2027-01-02/)"
+  }
+]
